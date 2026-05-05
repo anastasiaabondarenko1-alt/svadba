@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алексей & Дарья — Свадьба 18 июля 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Raleway:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    background: #FAF6EF;
+    color: #2A1F14;
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 390px;
+    background: #FAF6EF;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 640px;
+    overflow: hidden;
+    background: #2A1F14 url('images/couple.jpg') 60% 20% / cover no-repeat;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(42, 31, 20, 0.45);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding-bottom: 76px;
+  }
+
+  .hero-location {
+    font-size: 11px;
+    letter-spacing: 1.65px;
+    color: #dbd9d7;
+  }
+
+  .hero-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 0;
+  }
+
+  .hero-names .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    font-style: italic;
+    color: #FDFAF4;
+    line-height: 1.05;
+  }
+
+  .hero-names .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    font-style: italic;
+    color: #FDFAF4;
+    line-height: 1.1;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: #D4B896;
+  }
+
+  .hero-date {
+    font-size: 13px;
+    letter-spacing: 2.6px;
+    color: #dbd9d7;
+  }
+
+  /* ── Countdown ── */
+  .countdown {
+    background: #FDFAF4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 56px 24px;
+  }
+
+  .countdown-label {
+    font-size: 13px;
+    letter-spacing: 2.6px;
+    color: #B09070;
+  }
+
+  .countdown-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .countdown-item .number {
+    font-size: 48px;
+    font-weight: 300;
+    color: #2A1F14;
+    line-height: 1;
+  }
+
+  .countdown-item .unit {
+    font-size: 9px;
+    letter-spacing: 1.08px;
+    color: #B09070;
+  }
+
+  .countdown-dot {
+    font-size: 48px;
+    font-weight: 300;
+    color: #D4B896;
+    line-height: 1;
+  }
+
+  /* ── Venue ── */
+  .venue {
+    background: #FAF6EF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 60px 24px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 1.65px;
+    color: #B09070;
+  }
+
+  .venue-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #2A1F14;
+    text-align: center;
+  }
+
+  .venue-address {
+    font-size: 14px;
+    color: #5C4230;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 338px;
+  }
+
+  .map-placeholder {
+    width: 100%;
+    max-width: 342px;
+    height: 80px;
+    background: #F2EAD8;
+    border: 0.5px solid #D4B896;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .map-placeholder svg {
+    width: 20px;
+    height: 20px;
+    color: #A0714A;
+  }
+
+  .map-placeholder span {
+    font-size: 11px;
+    letter-spacing: 1.32px;
+    color: #8A7258;
+  }
+
+  .link {
+    font-size: 11px;
+    letter-spacing: 1.32px;
+    color: #A0714A;
+    text-decoration: none;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  /* ── Timeline ── */
+  .timeline-section {
+    background: #F2EAD8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 60px 24px;
+  }
+
+  .timeline-wrapper {
+    position: relative;
+    width: 300px;
+    height: 250px;
+    overflow: hidden;
+  }
+
+  .timeline-line {
+    position: absolute;
+    left: 68px;
+    top: 0;
+    width: 1px;
+    height: 250px;
+    background: #D4B896;
+  }
+
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+  }
+
+  .timeline-time {
+    width: 48px;
+    font-size: 12px;
+    color: #B09070;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .timeline-dash {
+    width: 8px;
+    height: 1px;
+    background: #D4B896;
+    flex-shrink: 0;
+  }
+
+  .timeline-event {
+    font-size: 14px;
+    color: #5C4230;
+  }
+
+  .timeline-item.highlight .timeline-time {
+    color: #2A1F14;
+  }
+
+  .timeline-item.highlight .timeline-dash {
+    background: #A0714A;
+  }
+
+  .timeline-item.highlight .timeline-event {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 500;
+    color: #2A1F14;
+  }
+
+  /* ── Dress Code ── */
+  .dresscode {
+    background: #FAF6EF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 60px 32px;
+  }
+
+  .dresscode-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #2A1F14;
+  }
+
+  .dresscode-text {
+    font-size: 14px;
+    color: #5C4230;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 304px;
+  }
+
+  .color-palette {
+    display: flex;
+    gap: 8px;
+  }
+
+  .color-swatch {
+    width: 24px;
+    height: 24px;
+    border: 0.5px solid #D4B896;
+  }
+
+  /* ── How To Get There ── */
+  .directions {
+    background: #F2EAD8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 60px 32px;
+  }
+
+  .directions-box {
+    max-width: 339px;
+    width: 100%;
+    border: 0.5px solid #D4B896;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .directions-box p {
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    color: #5C4230;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .directions-box hr {
+    border: none;
+    height: 1px;
+    background: #D4B896;
+  }
+
+  .directions-box .note {
+    font-size: 12px;
+    font-style: italic;
+    color: #8A7258;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  /* ── Quote ── */
+  .quote-section {
+    background: #FAF6EF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 80px 40px;
+  }
+
+  .quote-divider {
+    width: 40px;
+    height: 1px;
+    background: #D4B896;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 300;
+    color: #5C4230;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 300px;
+  }
+
+  .quote-attribution {
+    display: flex;
+    align-items: center;
+  }
+
+  .quote-attribution span {
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    color: #B09070;
+  }
+
+  .quote-attribution .amp {
+    color: #A0714A;
+  }
+
+  /* ── RSVP ── */
+  .rsvp {
+    background: #2A1F14;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 80px 40px;
+  }
+
+  .rsvp-label {
+    font-size: 11px;
+    letter-spacing: 1.65px;
+    color: #8A7258;
+  }
+
+  .rsvp-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 300;
+    color: #FDFAF4;
+  }
+
+  .rsvp-text {
+    font-size: 14px;
+    color: #8A7258;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 280px;
+  }
+
+  .rsvp-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 339px;
+  }
+
+  .rsvp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1.32px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    white-space: nowrap;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .rsvp-btn.primary {
+    border: 0.5px solid #A0714A;
+    color: #FDFAF4;
+  }
+
+  .rsvp-btn.secondary {
+    border: 0.5px solid #5C4230;
+    color: #8A7258;
+  }
+
+  .rsvp-btn:hover {
+    opacity: 0.8;
+  }
+
+  /* ── Closing ── */
+  .closing {
+    background: #FAF6EF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 60px 40px;
+  }
+
+  .closing-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: #2A1F14;
+  }
+
+  .closing-divider {
+    width: 40px;
+    height: 1px;
+    background: #D4B896;
+  }
+
+  .closing-location {
+    font-size: 11px;
+    letter-spacing: 2.2px;
+    color: #B09070;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- Block 01: Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-location">НОВОСИБИРСКАЯ ОБЛАСТЬ &middot; ЛЕТО 2026</span>
+      <div class="hero-names">
+        <span class="name">Алексей</span>
+        <span class="ampersand">&amp;</span>
+        <span class="name">Дарья</span>
+      </div>
+      <div class="hero-divider"></div>
+      <span class="hero-date">18 ИЮЛЯ 2026 &middot; 15:00</span>
+    </div>
+  </section>
+
+  <!-- Block 02: Countdown -->
+  <section class="countdown">
+    <span class="countdown-label">ДО ТОРЖЕСТВА ОСТАЛОСЬ</span>
+    <div class="countdown-row">
+      <div class="countdown-item">
+        <span class="number" id="cd-days">74</span>
+        <span class="unit">ДНЕЙ</span>
+      </div>
+      <span class="countdown-dot">&middot;</span>
+      <div class="countdown-item">
+        <span class="number" id="cd-hours">08</span>
+        <span class="unit">ЧАСОВ</span>
+      </div>
+      <span class="countdown-dot">&middot;</span>
+      <div class="countdown-item">
+        <span class="number" id="cd-minutes">32</span>
+        <span class="unit">МИНУТ</span>
+      </div>
+      <span class="countdown-dot">&middot;</span>
+      <div class="countdown-item">
+        <span class="number" id="cd-seconds">17</span>
+        <span class="unit">СЕКУНД</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 03: Venue -->
+  <section class="venue">
+    <span class="section-label">МЕСТО ПРОВЕДЕНИЯ</span>
+    <h2 class="venue-title">Усадьба &laquo;Берёзовый плёс&raquo;</h2>
+    <p class="venue-address">Новосибирская область, Маслянинский район,<br>пос. Берёзовый, ул. Садовая, 12</p>
+    <div class="map-placeholder">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>СХЕМА ПРОЕЗДА</span>
+    </div>
+    <a href="#" class="link">ОТКРЫТЬ В ЯНДЕКС.КАРТАХ &rarr;</a>
+  </section>
+
+  <!-- Block 04: Timeline -->
+  <section class="timeline-section">
+    <span class="section-label">ПРОГРАММА ДНЯ</span>
+    <div class="timeline-wrapper">
+      <div class="timeline-line"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-time">14:00</span>
+          <span class="timeline-dash"></span>
+          <span class="timeline-event">Сбор гостей</span>
+        </div>
+        <div class="timeline-item highlight">
+          <span class="timeline-time">15:00</span>
+          <span class="timeline-dash"></span>
+          <span class="timeline-event">Церемония</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">16:30</span>
+          <span class="timeline-dash"></span>
+          <span class="timeline-event">Фуршет</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">18:00</span>
+          <span class="timeline-dash"></span>
+          <span class="timeline-event">Банкет</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">23:00</span>
+          <span class="timeline-dash"></span>
+          <span class="timeline-event">Вечеринка</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 05: Dress Code -->
+  <section class="dresscode">
+    <span class="section-label">ДРЕСС-КОД</span>
+    <h2 class="dresscode-title">Летний нарядный</h2>
+    <p class="dresscode-text">Светлые, пастельные, натуральные тона.<br>Просим избегать белого цвета —<br>он зарезервирован для невесты.</p>
+    <div class="color-palette">
+      <div class="color-swatch" style="background:#FAF6EF;"></div>
+      <div class="color-swatch" style="background:#F2EAD8;"></div>
+      <div class="color-swatch" style="background:#D4B896;"></div>
+      <div class="color-swatch" style="background:#C4956A;"></div>
+      <div class="color-swatch" style="background:#8A7258;"></div>
+    </div>
+  </section>
+
+  <!-- Block 06: How To Get There -->
+  <section class="directions">
+    <span class="section-label">КАК ДОБРАТЬСЯ</span>
+    <div class="directions-box">
+      <p style="margin: 0;"><span style="display: block; margin-bottom: 8px;">От Новосибирска около 1,5 часов езды по трассе Р-256 в направлении Бийска.</span><span style="display: block;">Поворот на Маслянино, далее по указателям на пос. Берёзовый.</span></p>
+      <hr>
+      <p class="note">Для гостей без автомобиля организован трансфер — уточняйте при подтверждении.</p>
+    </div>
+    <a href="#" class="link">МАРШРУТ НА ЯНДЕКС.КАРТАХ &rarr;</a>
+  </section>
+
+  <!-- Block 07: Quote -->
+  <section class="quote-section">
+    <div class="quote-divider"></div>
+    <p class="quote-text">&laquo;Лучший подарок — ваше присутствие&raquo;</p>
+    <div class="quote-divider"></div>
+    <div class="quote-attribution">
+      <span>&mdash; АЛЕКСЕЙ </span><span class="amp">&amp;</span><span> ДАРЬЯ</span>
+    </div>
+  </section>
+
+  <!-- Block 08: RSVP -->
+  <section class="rsvp">
+    <span class="rsvp-label">ПОДТВЕРЖДЕНИЕ</span>
+    <h2 class="rsvp-title">Ждём вас</h2>
+    <p class="rsvp-text">Пожалуйста, подтвердите ваше присутствие до 1 июля 2026</p>
+    <div class="rsvp-buttons">
+      <a href="#" class="rsvp-btn primary">ПОДТВЕРДИТЬ ПРИСУТСТВИЕ &middot; WHATSAPP</a>
+      <a href="#" class="rsvp-btn secondary">ПОДТВЕРДИТЬ ПРИСУТСТВИЕ &middot; TELEGRAM</a>
+    </div>
+  </section>
+
+  <!-- Block 09: Closing -->
+  <section class="closing">
+    <span class="closing-date">18 июля 2026</span>
+    <div class="closing-divider"></div>
+    <span class="closing-location">НОВОСИБИРСКАЯ ОБЛАСТЬ</span>
+  </section>
+
+</div>
+
+<script>
+  const wedding = new Date('2026-07-18T15:00:00+07:00');
+
+  function updateCountdown() {
+    const now = new Date();
+    let diff = wedding - now;
+    if (diff < 0) diff = 0;
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
